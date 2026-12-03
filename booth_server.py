@@ -31,8 +31,11 @@ BOOTH_FILES = {
     "/drive.js": ("drive.js", "text/javascript"),
     "/assets/strip.svg": ("assets/strip.svg", "image/svg+xml"),
     "/assets/strip-market.svg": ("assets/strip-market.svg", "image/svg+xml"),
+    "/assets/strip-golden.svg": ("assets/strip-golden.svg", "image/svg+xml"),
     "/assets/ubeloom-frame-template.png": ("assets/ubeloom-frame-template.png", "image/png"),
     "/assets/ubeloom-market-day-template.png": ("assets/ubeloom-market-day-template.png", "image/png"),
+    "/assets/ubeloom-golden-crunch-template.png": ("assets/ubeloom-golden-crunch-template.png", "image/png"),
+    "/assets/drive-folder-qr.png": ("assets/drive-folder-qr.png", "image/png"),
 }
 PAIR_PATH = re.compile(r"/api/pair/([A-Za-z0-9_-]{22})(?:/(qr\.svg|photo/([0-2])))?")
 PHONE_PATH = re.compile(r"/p/([A-Za-z0-9_-]{22})(?:/(photos|photo/([0-2])))?")

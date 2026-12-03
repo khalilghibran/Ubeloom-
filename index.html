@@ -53,6 +53,7 @@
         </div>
         <div class="stage">
           <video id="camera-feed" autoplay muted playsinline hidden aria-label="Live camera preview"></video>
+          <canvas id="shot-preview" width="720" height="332" role="img" aria-label="Photo awaiting approval" hidden></canvas>
           <div class="stage-empty" id="stage-empty">
             <div class="camera-art" aria-hidden="true">
               <svg viewBox="0 0 140 100" fill="none">
@@ -79,13 +80,15 @@
               <option value="rear">Rear camera</option>
             </select>
           </label>
-          <div class="shot-counter" aria-label="Photos taken"><span id="shot-count">0 of 3</span><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="shot-counter" aria-label="Photos approved"><span id="shot-count">0 of 3</span><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
         </div>
         <p class="hint" id="camera-help">On iPad, choose the front or rear camera. Using HDMI? Select your capture card after granting access.</p>
         <div class="actions camera-actions">
           <button type="button" id="camera-button" class="button primary"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Enable camera</span></button>
           <button type="button" id="phone-button" class="button secondary" hidden>Use phone via QR</button>
-          <button type="button" id="import-button" class="button secondary"><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg>Import 3 photos</button>
+          <button type="button" id="import-button" class="button secondary"><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg><span>Import 3 photos</span></button>
+          <button type="button" id="approve-shot" class="button primary" hidden>Approve photo</button>
+          <button type="button" id="retake-shot" class="button secondary" hidden>Retake photo</button>
           <button type="button" id="cancel-button" class="text-button" hidden>Turn camera off</button>
           <input type="file" id="photo-files" accept="image/jpeg,image/png,image/webp" multiple hidden>
         </div>
@@ -94,7 +97,7 @@
           <img id="phone-qr" width="184" height="184" alt="QR code for the phone camera link">
           <div>
             <h3 id="phone-pairing-title">Scan to use your phone</h3>
-            <p>Connect both devices to the same trusted Wi-Fi. Scan with your phone’s camera, then take three photos on the page that opens.</p>
+            <p>Connect both devices to the same trusted Wi-Fi. Scan with your phone, then take and approve each photo on the page that opens.</p>
             <p>Or type this address into your phone: <a id="phone-url" target="_blank" rel="noopener noreferrer"></a></p>
             <p class="hint">The link expires after 10 minutes. Photos are sent to this laptop over local Wi-Fi, not to Google Drive.</p>
           </div>
@@ -113,6 +116,7 @@
             <select id="strip-template" disabled>
               <option value="classic">Classic Ube</option>
               <option value="market-day" disabled>Market Day</option>
+              <option value="golden-crunch" disabled>Golden Crunch</option>
             </select>
           </label>
         </div>
@@ -131,6 +135,13 @@
             </div>
             <p class="message" id="download-message" role="status"></p>
             <p class="message" id="drive-message" role="status"></p>
+            <details class="drive-qr" id="drive-qr" hidden>
+              <summary>Get the Drive QR</summary>
+              <a href="https://drive.google.com/drive/folders/1fgU5bJKdpcf_bydwLtpW47M60E_Imp6B" target="_blank" rel="noopener noreferrer">
+                <img src="assets/drive-folder-qr.png" width="146" height="146" alt="Scan to open the PhotoBooth_Ubeeloom Google Drive folder">
+              </a>
+              <p class="hint" id="drive-qr-note">This opens the project folder. Upload your strip before looking for it there.</p>
+            </details>
             <button type="button" id="reset-button" class="text-button" hidden>Start a new strip</button>
           </div>
         </div>

@@ -14,6 +14,10 @@ const phonePanel = find('phone-pairing');
 const phoneQr = find('phone-qr');
 const phoneUrl = find('phone-url');
 const cancelButton = find('cancel-button');
+const approveButton = find('approve-shot');
+const retakeButton = find('retake-shot');
+const shotPreview = find('shot-preview');
+const previewContext = shotPreview.getContext('2d');
 const importInput = find('photo-files');
 const countdown = find('countdown');
 const cameraMessage = find('camera-message');
@@ -22,6 +26,8 @@ const guestName = find('guest-name');
 const downloadButton = find('download-button');
 const driveButton = find('drive-button');
 const driveMessage = find('drive-message');
+const driveQr = find('drive-qr');
+const driveQrNote = find('drive-qr-note');
 const resetButton = find('reset-button');
 const strip = find('strip');
 const templatePicker = find('strip-template');
@@ -34,6 +40,7 @@ const shotCount = shotDots.length;
 const templates = {
   classic: { title: 'Classic Ube', src: 'assets/strip.svg', ink: '#492353', caption: 'Good times, sweet bites.' },
   'market-day': { title: 'Market Day', src: 'assets/strip-market.svg', ink: '#fff6ff', caption: 'Market Day memories' },
+  'golden-crunch': { title: 'Golden Crunch', src: 'assets/strip-golden.svg', ink: '#492353', caption: 'Stay golden, stay ube.' },
 };
 
 const states = {
@@ -41,11 +48,13 @@ const states = {
     ? 'Use your camera, pair a phone, or add three photos.'
     : 'Use this device’s camera or add three photos.'],
   requesting: ['Connecting', 'Connecting…', 'Connecting to your camera', 'Allow camera access if your browser asks.'],
-  camera: ['Camera on', 'Take 3 photos'],
-  shooting: ['Taking photos', 'Taking photos…'],
-  importing: ['Camera off', 'Preparing…', 'Making your strip', 'Your photos are being added locally.'],
+  camera: ['Camera on'],
+  shooting: ['Countdown', 'Taking photo…'],
+  reviewing: ['Awaiting approval'],
+  importing: ['Camera off', '', 'Preparing photos', 'Your photos are loaded locally.'],
+  replacement: ['Awaiting replacement', '', 'Choose a replacement', 'The other photos will stay in your queue.'],
   pairing: ['Phone setup', 'Enable camera', 'Getting the QR code', 'Keep your phone on the same Wi-Fi as this laptop.'],
-  phone: ['Phone camera', 'Enable camera', 'Your phone takes the shots', 'Photos appear in the strip as they arrive.'],
+  phone: ['Phone camera', 'Enable camera', 'Your phone takes the shots', 'Photos appear as you approve them on your phone.'],
   finished: ['Strip ready', 'Enable camera', 'That’s a wrap!', 'Name and download your strip in Step 02.'],
 };
 
@@ -54,6 +63,8 @@ let stream;
 let operation = 0;
 let listing = 0;
 let shots = [];
+let pendingShot;
+let importQueue;
 let finishedAt;
 let frame;
 let logo;
@@ -74,28 +85,38 @@ function setPhase(next) {
   studio.dataset.phase = next;
   const [badge, label, title, note] = states[next];
   find('camera-badge').textContent = badge;
-  captureButton.querySelector('span').textContent = label;
+  captureButton.querySelector('span').textContent = next === 'camera' ? `Take photo ${shots.length + 1} of ${shotCount}` : label;
   const live = next === 'camera' || next === 'shooting';
+  const reviewing = next === 'reviewing';
   const canStart = next === 'idle' || next === 'camera';
+  const canChooseInput = canStart && !shots.length;
+  const replacing = next === 'replacement';
   source.disabled = !canStart || !media?.getUserMedia;
   captureButton.disabled = !canStart || !frame || !media?.getUserMedia;
-  captureButton.hidden = next === 'finished';
-  importButton.disabled = !canStart || !frame;
-  importButton.hidden = next === 'finished';
-  phoneButton.disabled = !canStart || !frame;
-  phoneButton.hidden = !localPairing || next === 'finished';
+  captureButton.hidden = !canStart && next !== 'requesting' && next !== 'shooting';
+  importButton.disabled = (!canChooseInput && !replacing) || !frame;
+  importButton.hidden = !canChooseInput && !replacing;
+  importButton.querySelector('span').textContent = replacing ? 'Choose replacement' : 'Import 3 photos';
+  importInput.multiple = !replacing;
+  phoneButton.disabled = !canChooseInput || !frame;
+  phoneButton.hidden = !localPairing || !canChooseInput;
   phonePanel.hidden = next !== 'phone';
-  cancelButton.hidden = !live && next !== 'requesting' && next !== 'phone';
-  cancelButton.textContent = next === 'camera' ? 'Turn camera off' : 'Cancel';
+  cancelButton.hidden = next === 'finished' || next === 'pairing' || (next === 'idle' && !shots.length);
+  cancelButton.textContent = next === 'camera' && !shots.length ? 'Turn camera off' : 'Cancel strip';
+  approveButton.hidden = !reviewing;
+  retakeButton.hidden = !reviewing;
+  retakeButton.textContent = importQueue ? 'Replace photo' : 'Retake photo';
   downloadButton.disabled = !frame || next !== 'finished';
   resetButton.hidden = next !== 'finished';
   updateDriveControls();
-  video.hidden = !live;
-  find('stage-empty').hidden = live;
-  if (!live) {
+  video.hidden = !live && !(reviewing && stream?.active);
+  shotPreview.hidden = !reviewing;
+  find('stage-empty').hidden = live || reviewing;
+  countdown.hidden = next !== 'shooting';
+  if (!reviewing) previewContext.clearRect(0, 0, photoWidth, photoHeight);
+  if (!live && !reviewing) {
     find('stage-title').textContent = title;
-    find('stage-note').textContent = note;
-    countdown.hidden = true;
+    find('stage-note').textContent = next === 'idle' && shots.length ? 'Enable the camera to continue your strip.' : note;
   }
 }
 
@@ -182,8 +203,17 @@ function backToIdle(message = '') {
   closePhoneSession();
   releaseCamera();
   shots = [];
+  pendingShot = undefined;
+  importQueue = undefined;
   setPhase('idle');
   renderStrip();
+  cameraMessage.textContent = message;
+}
+
+function cameraStopped(message) {
+  operation += 1;
+  releaseCamera();
+  if (phase !== 'reviewing') setPhase('idle');
   cameraMessage.textContent = message;
 }
 
@@ -232,7 +262,7 @@ async function startCamera() {
     stream = feed;
     const [track] = stream.getVideoTracks();
     track.addEventListener('ended', () => {
-      if (stream === feed) backToIdle('Camera disconnected. Reconnect it or choose a different source.');
+      if (stream === feed) cameraStopped('Camera disconnected. Reconnect it to finish the strip.');
     }, { once: true });
     video.srcObject = feed;
     await Promise.race([
@@ -241,11 +271,11 @@ async function startCamera() {
     ]);
     if (request !== operation) return;
     setPhase('camera');
-    cameraMessage.textContent = 'Camera ready. The booth counts down before each photo.';
+    cameraMessage.textContent = 'Camera ready. Take a photo, then approve or retake it.';
     if (document.activeElement === document.body) captureButton.focus();
     await listCameras();
   } catch (error) {
-    if (request === operation) backToIdle(cameraError(error));
+    if (request === operation) cameraStopped(cameraError(error));
   } finally {
     clearTimeout(timeout);
   }
@@ -254,11 +284,12 @@ async function startCamera() {
 function finish(message) {
   releaseCamera();
   closePhoneSession();
+  importQueue = undefined;
   finishedAt = new Date();
   setPhase('finished');
   renderStrip();
   cameraMessage.textContent = message;
-  if ([document.body, cancelButton, importButton, phoneButton, phoneUrl].includes(document.activeElement)) downloadButton.focus();
+  if ([document.body, approveButton, cancelButton, importButton, phoneButton, phoneUrl].includes(document.activeElement)) downloadButton.focus();
 }
 
 const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
@@ -335,39 +366,76 @@ async function startPhoneCamera() {
   }
 }
 
-async function takePhotos() {
+function reviewShot(shot) {
+  pendingShot = shot;
+  previewContext.clearRect(0, 0, photoWidth, photoHeight);
+  previewContext.drawImage(shot, 0, 0);
+  const position = `Photo ${shots.length + 1} of ${shotCount}`;
+  shotPreview.setAttribute('aria-label', `${position}, awaiting approval`);
+  setPhase('reviewing');
+  cameraMessage.textContent = `${position}: approve this photo or ${importQueue ? 'replace' : 'retake'} it.`;
+  approveButton.focus();
+}
+
+function resolveReview(approved) {
+  if (phase !== 'reviewing' || !pendingShot) return;
+  const shot = pendingShot;
+  pendingShot = undefined;
+  if (approved) {
+    shots.push(shot);
+    if (shots.length === shotCount) {
+      finish('All three photos approved. Your strip is ready.');
+      return;
+    }
+    renderStrip();
+    if (importQueue) {
+      reviewShot(importQueue.shift());
+      return;
+    }
+  } else if (importQueue) {
+    setPhase('replacement');
+    cameraMessage.textContent = `Choose a replacement for photo ${shots.length + 1}.`;
+    importButton.focus();
+    return;
+  }
+
+  const active = stream?.active;
+  setPhase(active ? 'camera' : 'idle');
+  if (!approved && active) {
+    takePhoto();
+    return;
+  }
+  cameraMessage.textContent = active
+    ? `Photo ${shots.length} approved. Take the next photo when ready.`
+    : 'Enable the camera to continue.';
+  captureButton.focus();
+}
+
+async function takePhoto() {
   const request = ++operation;
   setPhase('shooting');
   try {
-    for (let index = 0; index < shotCount; index += 1) {
-      cameraMessage.textContent = `Get ready for photo ${index + 1} of ${shotCount}.`;
-      for (let remaining = 3; remaining > 0; remaining -= 1) {
-        countdown.textContent = remaining;
-        countdown.hidden = false;
-        await delay(1000);
-        if (request !== operation) return;
-      }
-      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || !stream?.active) throw new Error('Camera unavailable');
-      shots.push(cropPhoto(video, video.videoWidth, video.videoHeight));
-      countdown.hidden = true;
-      renderStrip();
-      cameraMessage.textContent = `Photo ${index + 1} captured.`;
-      if (index + 1 < shotCount) await delay(900);
+    cameraMessage.textContent = `Get ready for photo ${shots.length + 1} of ${shotCount}.`;
+    for (let remaining = 3; remaining > 0; remaining -= 1) {
+      countdown.textContent = remaining;
+      await delay(1000);
       if (request !== operation) return;
     }
-    finish('All three photos captured. Your camera is off.');
+    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || !stream?.active) throw new Error('Camera unavailable');
+    reviewShot(cropPhoto(video, video.videoWidth, video.videoHeight));
   } catch {
-    backToIdle('The live feed was interrupted. Check your camera and try again.');
+    cameraStopped('The live feed was interrupted. Check your camera and try again.');
   }
 }
 
 async function importPhotos() {
   const files = Array.from(importInput.files);
   importInput.value = '';
-  if (phase !== 'idle' && phase !== 'camera') return;
+  const replacing = phase === 'replacement';
+  if (!replacing && ((phase !== 'idle' && phase !== 'camera') || shots.length)) return;
   if (!files.length) return;
-  if (files.length !== shotCount) {
-    cameraMessage.textContent = `Choose exactly ${shotCount} photos in one go.`;
+  if (files.length !== (replacing ? 1 : shotCount)) {
+    cameraMessage.textContent = replacing ? 'Choose one replacement photo.' : `Choose exactly ${shotCount} photos in one go.`;
     return;
   }
   if (files.some(({ type, size }) => !['image/jpeg', 'image/png', 'image/webp'].includes(type) || size > 25 * 1024 * 1024)) {
@@ -378,7 +446,7 @@ async function importPhotos() {
   const request = ++operation;
   releaseCamera();
   setPhase('importing');
-  cameraMessage.textContent = 'Adding your photos…';
+  cameraMessage.textContent = 'Preparing your photos for review…';
   try {
     const imported = [];
     for (const file of files) {
@@ -386,10 +454,14 @@ async function importPhotos() {
       if (request !== operation) return;
       imported.push(photo);
     }
-    shots = imported;
-    finish('All three photos added. Your strip is ready.');
+    const next = imported.shift();
+    if (!replacing) importQueue = imported;
+    reviewShot(next);
   } catch {
-    if (request === operation) backToIdle('Could not open a photo. Try exporting it again as a JPEG.');
+    if (request === operation) {
+      setPhase(replacing ? 'replacement' : 'idle');
+      cameraMessage.textContent = 'Could not open a photo. Try choosing it again as a JPEG.';
+    }
   }
 }
 
@@ -397,7 +469,7 @@ function stripFilename() {
   const slug = guestName.value.trim().normalize('NFC').toLowerCase()
     .replace(/[^\p{L}\p{N}\p{M}]+/gu, '-').replace(/^-+|-+$/g, '') || 'guest';
   const timestamp = finishedAt.toISOString().replace(/[-:.]/g, '');
-  const style = frame === templates['market-day'] ? 'market-day-' : '';
+  const style = templatePicker.value === 'classic' ? '' : `${templatePicker.value}-`;
   return `ubeloom-${style}${slug}-${timestamp}.png`;
 }
 
@@ -433,6 +505,11 @@ function updateDriveControls() {
   templatePicker.disabled = !frame || driveBusy;
   guestName.disabled = driveBusy;
   resetButton.disabled = driveBusy;
+  driveQr.hidden = phase !== 'finished';
+  if (driveQr.hidden) driveQr.open = false;
+  driveQrNote.textContent = uploaded
+    ? 'Scan to open the folder and find your uploaded strip. Google Drive permissions still apply.'
+    : 'This opens the project folder. Upload your strip before looking for it there.';
 }
 
 async function uploadStrip() {
@@ -456,6 +533,7 @@ async function uploadStrip() {
     });
     upload.done = true;
     driveMessage.textContent = driveSuccess;
+    driveQr.open = true;
   } catch (error) {
     driveMessage.textContent = error instanceof TypeError || error.name === 'TimeoutError'
       ? 'Could not reach Google Drive. Check your connection and try again, or download the PNG.'
@@ -466,7 +544,9 @@ async function uploadStrip() {
   }
 }
 
-captureButton.addEventListener('click', () => phase === 'camera' ? takePhotos() : startCamera());
+captureButton.addEventListener('click', () => phase === 'camera' ? takePhoto() : startCamera());
+approveButton.addEventListener('click', () => resolveReview(true));
+retakeButton.addEventListener('click', () => resolveReview(false));
 source.addEventListener('change', () => { if (phase === 'camera') startCamera(); });
 importButton.addEventListener('click', () => importInput.click());
 phoneButton.addEventListener('click', startPhoneCamera);
@@ -474,8 +554,9 @@ phoneQr.addEventListener('error', () => { phoneQr.hidden = true; });
 importInput.addEventListener('change', importPhotos);
 cancelButton.addEventListener('click', () => {
   const wasPhone = phase === 'phone';
-  backToIdle(wasPhone ? 'Phone pairing closed.' : 'Camera off.');
-  (wasPhone || captureButton.disabled ? phoneButton : captureButton).focus();
+  const cameraWasOn = phase === 'camera' && !shots.length;
+  backToIdle(wasPhone ? 'Phone pairing closed.' : cameraWasOn ? 'Camera off.' : 'Strip canceled. No photos were saved.');
+  (wasPhone ? phoneButton : captureButton.disabled ? importButton : captureButton).focus();
 });
 guestName.addEventListener('input', renderStrip);
 templatePicker.addEventListener('change', () => chooseTemplate(templatePicker.value));
@@ -504,10 +585,13 @@ Promise.all([loadImage(templates.classic.src), loadImage('assets/ubeloom-logo.pn
   })
   .catch(() => { cameraMessage.textContent = 'The frame could not load. Start the local server and reload the page.'; });
 
-const marketOption = templatePicker.querySelector('option[value="market-day"]');
-loadImage(templates['market-day'].src)
-  .then((image) => {
-    templates['market-day'].image = image;
-    marketOption.disabled = false;
-  })
-  .catch(() => { marketOption.textContent = 'Market Day (unavailable)'; });
+for (const [id, template] of Object.entries(templates)) {
+  if (id === 'classic') continue;
+  const option = templatePicker.querySelector(`option[value="${id}"]`);
+  loadImage(template.src)
+    .then((image) => {
+      template.image = image;
+      option.disabled = false;
+    })
+    .catch(() => { option.textContent = `${template.title} (unavailable)`; });
+}

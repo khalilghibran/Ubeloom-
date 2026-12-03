@@ -13,10 +13,17 @@
     <span class="logo-crop"><img src="/assets/ubeloom-logo.png" alt="Ubeloom" width="1141" height="1072"></span>
     <p class="eyebrow">Ubeloom photo booth</p>
     <h1>Your phone is the camera.</h1>
-    <p>Hold your phone sideways and take three photos, one at a time. Each one goes straight to the strip on your laptop.</p>
+    <p>Hold your phone sideways and take three photos, one at a time. Only the photos you approve go to the laptop.</p>
     <div class="actions">
       <button type="button" id="take" class="button primary" disabled>Take photo</button>
       <button type="button" id="choose" class="button secondary" hidden disabled>Choose from Photo Library</button>
+    </div>
+    <div id="phone-review" class="phone-review" hidden>
+      <img id="phone-shot-preview" alt="Photo awaiting approval" width="720" height="332">
+      <div class="actions">
+        <button type="button" id="approve" class="button primary">Approve &amp; send</button>
+        <button type="button" id="retake" class="button secondary">Discard photo</button>
+      </div>
     </div>
     <input type="file" id="camera-input" accept="image/*" capture="environment" class="sr-only" tabindex="-1" aria-label="Phone camera file picker">
     <input type="file" id="gallery-input" accept="image/*" class="sr-only" tabindex="-1" aria-label="Photo library file picker">

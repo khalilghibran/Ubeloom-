@@ -1,8 +1,8 @@
 # Ubeloom Photo Booth
 
-A booth for the Ubeloom university project. It makes a 900 × 1560 PNG strip with the supplied mascot logo, three photos, and an optional guest name. Choose **Classic Ube** or **Market Day** in Step 02; changing the frame keeps the same photos and name. Local use needs no account or build step, and uploads never happen automatically.
+A booth for the Ubeloom university project. It makes a 900 × 1560 PNG strip with the supplied mascot logo, three approved photos, and an optional guest name. Choose **Classic Ube**, **Market Day**, or **Golden Crunch** in Step 02; changing the frame keeps the same photos and name. Local use needs no account or build step, and uploads never happen automatically.
 
-To use a frame outside the booth, place the blank [Classic Ube PNG](assets/ubeloom-frame-template.png) or [Market Day PNG](assets/ubeloom-market-day-template.png) over three images in your editor. The photo windows are transparent, and the label is blank for a name or caption.
+To use a frame outside the booth, place a blank [Classic Ube PNG](assets/ubeloom-frame-template.png), [Market Day PNG](assets/ubeloom-market-day-template.png), or [Golden Crunch PNG](assets/ubeloom-golden-crunch-template.png) over three images in your editor. The photo windows are transparent, and the label is blank for a name or caption.
 
 ## Run locally
 
@@ -17,22 +17,22 @@ py booth_server.py
 
 Replace `py` with `python3` on macOS or Linux, or with `python` on Windows if that is your Python command. The install is only needed once for QR generation. If you want to use only the webcam or file picker, you can skip the install and run the server. Keep the terminal open and visit `http://localhost:8000` on the laptop in Chrome or Edge. Press Ctrl+C to stop; if the port is already in use, stop the old server first. Google Drive and the menu need internet; local shots and phone transfers do not.
 
-1. Click **Enable camera** and grant permission. Select a webcam or USB capture device under **Camera source**. Click **Take 3 photos** for a three-second countdown before each shot. Alternatively, click **Import 3 photos** and select three JPEG, PNG, or WebP files at once.
-2. Add a name if you want it on the strip and in the filename. Click **Download PNG**. Download before refreshing or starting a new strip; the booth does not retain the photos between sessions.
-3. To send the PNG to Drive, use **Upload to Drive** after the one-time setup below. You can also download the PNG, click **Open project folder**, and drag the file into Drive.
+1. Click **Enable camera** and grant permission. Select a webcam or USB capture device under **Camera source**. Click **Take photo 1 of 3** for a three-second countdown. Check the preview and choose **Approve photo** or **Retake photo**. Repeat for all three. **Import 3 photos** queues three JPEG, PNG, or WebP files for the same approval, with the option to replace one file at a time.
+2. After approving all three photos, choose a frame and add a name if you want it on the strip and in the filename. Click **Download PNG** to save directly. Download before refreshing or starting a new strip; the booth does not retain the photos between sessions.
+3. To send the PNG to Drive, use **Upload to Drive** after the one-time setup below, or download it and drag it into **Open project folder**. Guests can scan **Get the Drive QR** to open the folder with their phone. The QR does not upload the PNG or change folder permissions.
 
 ## Deploy to Vercel and use an iPad
 
 From the project folder on a computer with Node.js installed, run `npx vercel --prod` and follow the sign-in and project prompts. Or import the repository in Vercel, select the project folder as the root, and use the **Other** framework preset. The included config runs `node build-vercel.mjs` and publishes only `dist/`; no Python server runs on Vercel.
 
-Open the deployed **HTTPS URL** directly in Safari on the iPad, not in an embedded preview. In Step 01, choose **Front / selfie camera** or **Rear camera**, tap **Enable camera**, and allow access. Tap **Take 3 photos** for the countdown. If the camera is blocked, check the site's Camera permission in Safari or use **Import 3 photos**.
+Open the deployed **HTTPS URL** directly in Safari on the iPad, not in an embedded preview. In Step 01, choose **Front / selfie camera** or **Rear camera**, tap **Enable camera**, and allow access. Take and approve one photo at a time. If the camera is blocked, check the site's Camera permission in Safari or use **Import 3 photos**.
 
 The Vercel version uses the camera on the device running the page. The phone-to-laptop QR feature uses a local Python server and is not included on Vercel. For optional Drive uploads from Vercel, add the three variables below as Vercel project environment variables, add the exact production HTTPS origin to the Google OAuth client's authorized JavaScript origins, and redeploy. Only the web client ID, Picker API key, and project number are published to the browser; never enter the OAuth client secret.
 
 ## Use a phone over Wi-Fi
 
 1. Connect the laptop and phone to the **same trusted Wi-Fi**. On the laptop, click **Use phone via QR** and scan the code with your phone’s camera. Open the link in Safari or Chrome if the scanner’s in-app browser does not open the camera.
-2. On the phone page, tap **Take photo** and confirm the photo, or tap **Choose from Photo Library** for an existing picture. Repeat for each of the three shots. Each photo goes straight to the local booth and fills the strip on the laptop.
+2. On the phone page, tap **Take photo** or **Choose from Photo Library**. Check the preview and tap **Approve & send**, or discard it and try again. Repeat for each of the three shots. Only approved photos fill the strip on the laptop.
 3. Enter a name and download the finished strip on the laptop. This mode sends still photos only; it does not mirror a live preview or let the laptop trigger the phone shutter.
 
 If the phone can’t open the link, check that the printed **Phone Wi-Fi address** is your laptop’s Wi-Fi IPv4 address (`ipconfig` on Windows). A WSL NAT address is not your laptop’s Wi-Fi address. Start the server with Windows Python instead, then scan a fresh code. If Windows picked the wrong adapter, restart Windows Python with `py booth_server.py --lan-ip YOUR_WIFI_IPV4`. If Windows Firewall prompts, allow Python on **Private networks** only. Campus or guest networks may block devices from reaching each other; use a trusted hotspot or private router instead. If Safari or Chrome tries to turn the address into HTTPS, use the exact `http://` address displayed on the laptop.

@@ -10,8 +10,11 @@ const files = [
   'assets/ubeloom-logo.png',
   'assets/strip.svg',
   'assets/strip-market.svg',
+  'assets/strip-golden.svg',
   'assets/ubeloom-frame-template.png',
   'assets/ubeloom-market-day-template.png',
+  'assets/ubeloom-golden-crunch-template.png',
+  'assets/drive-folder-qr.png',
 ];
 
 await rm(output, { recursive: true, force: true });

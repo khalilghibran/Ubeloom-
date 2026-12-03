@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1560" viewBox="0 0 900 1560">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#ffe8a0"/><stop offset=".56" stop-color="#fff1cb"/><stop offset="1" stop-color="#ffda79"/>
+    </linearGradient>
+    <linearGradient id="crust" x2=".9" y2="1">
+      <stop stop-color="#ffce66"/><stop offset=".57" stop-color="#eca43b"/><stop offset="1" stop-color="#c56d29"/>
+    </linearGradient>
+    <pattern id="paper-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 0h28M0 0v28" fill="none" stroke="#aa6941" stroke-width="1" opacity=".16"/>
+    </pattern>
+    <pattern id="waffle" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="34" height="34" fill="#f4dfb4"/>
+      <path d="M0 0h17v17H0zM17 17h17v17H17z" fill="#f8e9ca"/>
+    </pattern>
+    <path id="spark" d="M0-17c1 11 6 16 17 17C6 1 1 6 0 17-1 6-6 1-17 0-6-1-1-6 0-17Z"/>
+    <g id="window">
+      <rect x="87" y="6" width="730" height="342" rx="23" fill="#c38a72"/>
+      <rect x="85" y="-5" width="730" height="342" rx="23" fill="#fff8e5" stroke="#86445e" stroke-width="2"/>
+      <rect x="90" width="720" height="332" rx="18" fill="url(#waffle)"/>
+      <rect x="411" y="127" width="78" height="78" rx="26" fill="#fff5db" stroke="#ac6f70" stroke-width="2"/>
+      <path d="M428 155h10l5-6h14l5 6h10v25h-44z" fill="none" stroke="#844567" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="450" cy="167" r="7" fill="none" stroke="#844567" stroke-width="3"/>
+      <use href="#spark" transform="translate(841 166) scale(.55)" fill="#8d4e73"/>
+    </g>
+    <g id="roll">
+      <path d="M-25-54h50v101c-5 18-44 18-50 0z" fill="url(#crust)" stroke="#6d343f" stroke-width="3.5"/>
+      <path d="M-16-41v83M-7-27v38m21-37v63" fill="none" stroke="#ffe48b" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cy="-54" rx="25" ry="13" fill="#ffdb73" stroke="#6d343f" stroke-width="3"/>
+      <ellipse cy="-54" rx="17.5" ry="7.3" fill="#82417f"/>
+      <path d="M-9-55l3-1m6 2 4-2m6 2 2 1" fill="none" stroke="#dd9bd5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="900" height="1560" fill="url(#paper)"/>
+  <rect width="900" height="1560" fill="url(#paper-grid)"/>
+  <rect x="27" y="27" width="846" height="1506" rx="29" fill="none" stroke="#7d475f" stroke-width="3"/>
+  <path d="M41 204h818m-818 1082h818" fill="none" stroke="#a66b64" stroke-width="2" stroke-dasharray="5 9"/>
+  <path d="M44 52C190 89 346 22 521 43S751 82 856 50v18C734 102 647 58 519 59S197 115 44 72Z" fill="#f5b747"/>
+  <circle cx="181" cy="117" r="77" fill="#fff4d5" stroke="#893c6c" stroke-width="2.5"/>
+  <g fill="#562751" font-family="Arial, sans-serif">
+    <text x="280" y="122" font-size="63" font-weight="900" letter-spacing="-1">GOLDEN CRUNCH</text>
+    <text x="285" y="161" font-size="21" font-weight="700" letter-spacing="5">UBELOOM PHOTO BOOTH</text>
+  </g>
+  <use href="#spark" transform="translate(814 149) scale(.62)" fill="#8e527b"/>
+  <use href="#spark" transform="translate(762 62) scale(.58)" fill="#a66677"/>
+  <use href="#spark" transform="translate(619 65) scale(.29)" fill="#a66677"/>
+
+  <use href="#window" y="222"/>
+  <use href="#window" y="579"/>
+  <use href="#window" y="936"/>
+  <g fill="#805270" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text transform="translate(61 388) rotate(-90)">01</text>
+    <text transform="translate(61 745) rotate(-90)">02</text>
+    <text transform="translate(61 1102) rotate(-90)">03</text>
+  </g>
+
+  <path d="M27 1503c138-61 286-3 445-9s240-84 401-57v96H27Z" fill="#f3b34e" opacity=".63"/>
+  <path d="M29 1518c174-45 312 12 490 0s248-63 352-53" fill="none" stroke="#fff0c9" stroke-width="3"/>
+  <g transform="translate(114 1411) rotate(-31)"><use href="#roll" transform="translate(-16 -5) scale(.72)"/><use href="#roll" transform="translate(14 6) scale(.85)"/></g>
+  <g transform="translate(781 1410) rotate(29)"><use href="#roll" transform="scale(.89)"/></g>
+  <g fill="#98577a">
+    <use href="#spark" transform="translate(132 1337) scale(.72)"/>
+    <use href="#spark" transform="translate(164 1358) scale(.38)"/>
+    <use href="#spark" transform="translate(738 1337) scale(.67)"/>
+    <use href="#spark" transform="translate(818 1366) scale(.38)"/>
+  </g>
+  <rect x="194" y="1359" width="512" height="78" rx="39" fill="#fff7df" stroke="#a56376" stroke-width="3"/>
+  <text x="450" y="1479" fill="#62264f" font-family="Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="4" text-anchor="middle">GOLDEN SHELL · PURPLE HEART</text>
+</svg>

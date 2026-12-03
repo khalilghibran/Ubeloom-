@@ -2,14 +2,28 @@ const takeButton = document.getElementById('take');
 const chooseButton = document.getElementById('choose');
 const cameraInput = document.getElementById('camera-input');
 const galleryInput = document.getElementById('gallery-input');
+const review = document.getElementById('phone-review');
+const preview = document.getElementById('phone-shot-preview');
+const approveButton = document.getElementById('approve');
+const retakeButton = document.getElementById('retake');
 const status = document.getElementById('status');
 const endpoint = window.location.pathname;
 const total = 3;
 let nextPhoto = 0;
 let pendingPhoto;
+let previewUrl;
 let connected = false;
 
+function clearPreview() {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = undefined;
+  pendingPhoto = undefined;
+  preview.removeAttribute('src');
+  review.hidden = true;
+}
+
 function ready(count) {
+  clearPreview();
   connected = true;
   nextPhoto = count;
   const complete = count === total;
@@ -24,7 +38,7 @@ function ready(count) {
 }
 
 function ended() {
-  pendingPhoto = undefined;
+  clearPreview();
   takeButton.hidden = true;
   chooseButton.hidden = true;
   status.textContent = 'This pairing ended. Check the laptop for your strip, or scan a new QR code to try again.';
@@ -50,8 +64,9 @@ async function preparePhoto(file) {
 }
 
 async function sendPhoto() {
-  takeButton.disabled = true;
-  chooseButton.disabled = true;
+  if (!pendingPhoto || approveButton.disabled) return;
+  approveButton.disabled = true;
+  retakeButton.disabled = true;
   status.textContent = `Sending photo ${nextPhoto + 1}…`;
   try {
     const response = await fetch(`${endpoint}/photo/${nextPhoto}`, {
@@ -62,18 +77,18 @@ async function sendPhoto() {
     });
     if (response.status === 410) return ended();
     if (response.status === 413 || response.status === 415) {
-      pendingPhoto = undefined;
       ready(nextPhoto);
       status.textContent = 'The booth could not accept that photo. Try taking it again.';
       return;
     }
     if (!response.ok && response.status !== 409) throw new Error('Upload failed');
     const { count } = await response.json();
-    pendingPhoto = undefined;
     ready(count);
+    if (count < total) takeButton.focus();
   } catch {
-    takeButton.disabled = false;
-    takeButton.textContent = 'Retry sending photo';
+    approveButton.disabled = false;
+    approveButton.textContent = 'Retry sending photo';
+    approveButton.focus();
     status.textContent = 'Could not send the photo. Check your Wi-Fi and retry.';
   }
 }
@@ -95,17 +110,22 @@ async function checkPairing() {
 }
 
 takeButton.addEventListener('click', () => {
-  if (pendingPhoto) sendPhoto();
-  else if (connected) cameraInput.click();
+  if (connected) cameraInput.click();
   else checkPairing();
 });
 
 chooseButton.addEventListener('click', () => galleryInput.click());
+approveButton.addEventListener('click', sendPhoto);
+retakeButton.addEventListener('click', () => {
+  ready(nextPhoto);
+  status.textContent = `Photo discarded. Take photo ${nextPhoto + 1} again or choose another.`;
+  takeButton.focus();
+});
 
 async function acceptPhoto(input) {
   const [file] = input.files;
   input.value = '';
-  if (!file) return;
+  if (!file || takeButton.disabled) return;
   takeButton.disabled = true;
   chooseButton.disabled = true;
   status.textContent = 'Preparing your photo…';
@@ -116,7 +136,17 @@ async function acceptPhoto(input) {
     status.textContent = 'Could not open that photo. Try the camera again, or choose a JPEG.';
     return;
   }
-  await sendPhoto();
+  previewUrl = URL.createObjectURL(pendingPhoto);
+  preview.src = previewUrl;
+  preview.alt = `Photo ${nextPhoto + 1} of ${total}, awaiting approval`;
+  takeButton.hidden = true;
+  chooseButton.hidden = true;
+  approveButton.disabled = false;
+  retakeButton.disabled = false;
+  approveButton.textContent = 'Approve & send';
+  review.hidden = false;
+  status.textContent = `Review photo ${nextPhoto + 1} of ${total} before sending.`;
+  approveButton.focus();
 }
 
 cameraInput.addEventListener('change', () => acceptPhoto(cameraInput));
