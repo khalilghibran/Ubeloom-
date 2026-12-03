@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1560" viewBox="0 0 900 1560">
+  <defs>
+    <pattern id="checkers" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <rect width="42" height="42" fill="#f0e1f7"/>
+      <path d="M0 0h21v21H0zM21 21h21v21H21z" fill="#e8d2f3"/>
+    </pattern>
+    <pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#744087" opacity=".24"/></pattern>
+    <path id="star" d="M0-21C0-7 7 0 21 0 7 0 0 7 0 21 0 7-7 0-21 0-7 0 0-7 0-21Z"/>
+    <g id="slot">
+      <rect x="87" y="7" width="730" height="342" rx="22" fill="#a46fba"/>
+      <rect x="85" y="-5" width="730" height="342" rx="23" fill="#fff8ec"/>
+      <rect x="90" width="720" height="332" rx="18" fill="url(#checkers)"/>
+      <rect x="407" y="122" width="86" height="86" rx="28" fill="#fbf3fd"/>
+      <path d="M429 155h9l5-6h14l5 6h9v25h-42z" fill="none" stroke="#844292" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="450" cy="167" r="7" fill="none" stroke="#844292" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <path fill="#dec1ee" d="M0 0h900v1560H0z"/>
+  <path fill="url(#dots)" d="M0 0h900v1560H0z"/>
+  <rect x="27" y="27" width="846" height="1506" rx="29" fill="none" stroke="#713581" stroke-width="3"/>
+  <path d="M41 205h817M41 1286h817" fill="none" stroke="#8d53a2" stroke-width="2" stroke-dasharray="5 9"/>
+  <path d="M83 76c114-40 360-52 665-29M87 168c195 27 462 34 711-23" fill="none" stroke="#f5e9fa" stroke-width="4"/>
+  <circle cx="181" cy="117" r="74" fill="#fff8ec"/>
+  <g font-family="Arial, sans-serif" fill="#3c1749">
+    <text x="282" y="120" font-size="80" font-weight="900" letter-spacing="-2">UBELOOM</text>
+    <text x="286" y="157" font-size="23" font-weight="700" letter-spacing="7">PHOTO BOOTH</text>
+  </g>
+  <use href="#star" transform="translate(792 90) scale(1.2)" fill="#ffd784" stroke="#703481" stroke-width="2"/>
+  <use href="#star" transform="translate(759 134) scale(.45)" fill="#783789"/>
+
+  <use href="#slot" y="222"/>
+  <use href="#slot" y="579"/>
+  <use href="#slot" y="936"/>
+  <g font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#593066">
+    <text transform="translate(60 385) rotate(-90)">01</text>
+    <text transform="translate(60 742) rotate(-90)">02</text>
+    <text transform="translate(60 1099) rotate(-90)">03</text>
+  </g>
+  <g fill="#814693">
+    <use href="#star" transform="translate(841 385) scale(.52)"/>
+    <use href="#star" transform="translate(841 742) scale(.52)"/>
+    <use href="#star" transform="translate(841 1099) scale(.52)"/>
+  </g>
+
+  <path d="M64 1323Q179 1285 344 1321T654 1322M75 1483Q190 1516 320 1486T604 1491" fill="none" stroke="#f5e9fa" stroke-width="4"/>
+  <use href="#star" transform="translate(106 1410) scale(.9)" fill="#ffd784" stroke="#703481" stroke-width="2"/>
+  <use href="#star" transform="translate(151 1375) scale(.48)" fill="#904ba4"/>
+  <rect x="194" y="1345" width="512" height="100" rx="50" fill="#fff8ec" stroke="#a16bb4" stroke-width="3"/>
+  <text x="450" y="1490" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#542762">SWEET MOMENTS · UBE SPRING ROLL</text>
+  <g transform="translate(765 1396) rotate(28)" stroke="#622d69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-38 25c-16-17-12-40 2-47 13-7 42-15 59-10 19 6 26 25 15 43-10 16-43 26-58 22-8-2-12-4-18-8Z" fill="#893f9a"/>
+    <path d="M-30 20c16 4 50-8 62-23M-36 9c15 3 49-11 61-22" fill="none" stroke="#b274c0"/>
+    <path d="M-13-66h49v78c-9 14-38 13-49 0z" fill="#ecaa3d"/>
+    <path d="M-5-55V9M3-44v29M28-36v52" stroke="#ffd882" stroke-width="4"/>
+    <ellipse cx="11.5" cy="-65" rx="24.5" ry="13" fill="#ffda79"/>
+    <ellipse cx="11.5" cy="-65" rx="17" ry="7" fill="#81398e"/>
+    <path d="M2-67l4-1m7 2 4-1" stroke="#df9aec"/>
+  </g>
+</svg>

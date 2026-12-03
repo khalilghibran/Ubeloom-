@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1560" viewBox="0 0 900 1560">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#302044"/>
+      <stop offset=".16" stop-color="#191e31"/>
+      <stop offset=".72" stop-color="#1d1a33"/>
+      <stop offset="1" stop-color="#482064"/>
+    </linearGradient>
+    <linearGradient id="slot-fill" x2="1" y2="1">
+      <stop stop-color="#2e233f"/><stop offset="1" stop-color="#201a34"/>
+    </linearGradient>
+    <linearGradient id="frame-line" x2="1" y2="1">
+      <stop stop-color="#ae50bc"/><stop offset="1" stop-color="#623ba3"/>
+    </linearGradient>
+    <linearGradient id="yam-fill" x2=".39" y2="1">
+      <stop stop-color="#aa137e"/><stop offset=".52" stop-color="#861065"/><stop offset="1" stop-color="#490943"/>
+    </linearGradient>
+    <pattern id="dots" width="27" height="27" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2" fill="#b355e2" opacity=".58"/>
+    </pattern>
+    <pattern id="slot-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.25" fill="#d7a2f3" opacity=".26"/>
+    </pattern>
+    <path id="spark" d="M0-17c1 11 6 16 17 17C6 1 1 6 0 17-1 6-6 1-17 0-6-1-1-6 0-17Z"/>
+    <g id="slot">
+      <rect x="85" y="-5" width="730" height="342" rx="23" fill="#3e275b" stroke="url(#frame-line)" stroke-width="2"/>
+      <rect x="90" width="720" height="332" rx="18" fill="url(#slot-fill)"/>
+      <rect x="90" width="720" height="332" rx="18" fill="url(#slot-dots)"/>
+      <circle cx="450" cy="166" r="40" fill="#443059" stroke="#785195" stroke-width="2"/>
+      <path d="M428 155h10l5-6h14l5 6h10v26h-44z" fill="none" stroke="#d7a9f1" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="450" cy="168" r="7" fill="none" stroke="#d7a9f1" stroke-width="3"/>
+      <g fill="#c981df">
+        <circle cx="62" cy="166" r="3"/><circle cx="841" cy="166" r="3"/>
+      </g>
+    </g>
+    <g id="yam">
+      <path d="M-50 15q-15 7-27-10m125 11q13 3 25-9m-89 54v18l-7 2m38-21v17l6 1" fill="none" stroke="#4c083d" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-43 48C-61 26-63-7-43-42c8-14 15-37 29-48 9-8 19-4 27 3 27 21 44 56 44 98 0 26-11 44-27 51-23 10-59 5-73-14Z" fill="url(#yam-fill)" stroke="#601052" stroke-width="2"/>
+      <path d="M-43 34c-11-23-7-47 3-68 6-14 13-28 19-42-2 18-5 35-12 50-9 20-12 42-10 60Z" fill="#eb49b2" opacity=".15"/>
+      <path d="M-24-59l5-2m28-8 5 1m17 29 6 3m-72 1 6-1m-17 60 6 2m64 8 6-2m-26 19 6-1m-38-3 6 2" fill="none" stroke="#490b3d" opacity=".72" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="-18" cy="3" r="4.2" fill="#270921"/><circle cx="20" cy="2" r="4.2" fill="#270921"/>
+      <circle cx="-17" cy="2" r="1.15" fill="#f2a3da"/><circle cx="21" cy="1" r="1.15" fill="#f2a3da"/>
+      <path d="M-5 9q5 8 10 0" fill="none" stroke="#300a2a" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="-28" cy="13" rx="6.5" ry="3.8" fill="#f795aa"/><ellipse cx="30" cy="11" rx="6.5" ry="3.8" fill="#f795aa"/>
+    </g>
+  </defs>
+
+  <rect width="900" height="1560" fill="url(#night)"/>
+  <rect x="27" y="27" width="846" height="1506" rx="29" fill="none" stroke="#795092" stroke-width="2"/>
+  <path d="M31 30h838v54H31zM33 185h834v25H33z" fill="url(#dots)" opacity=".64"/>
+  <path d="M44 202h812M44 1286h812" stroke="#9050ae" opacity=".55" stroke-width="2" stroke-dasharray="4 10"/>
+  <circle cx="181" cy="117" r="78" fill="#4a275e" stroke="#d474c4" stroke-width="2"/>
+  <circle cx="181" cy="117" r="74" fill="#ffcf63"/>
+  <g fill="#881763" stroke="#fff5fc" stroke-width="4.5" paint-order="stroke" text-anchor="middle"
+     font-family="Arial, sans-serif" font-size="40" font-weight="900" letter-spacing=".4">
+    <text transform="translate(369 125) rotate(-12)">UBELOOM</text>
+    <text transform="translate(500 106) rotate(-5)">AT</text>
+    <text transform="translate(620 106) rotate(4)">MARKET</text>
+    <text transform="translate(765 129) rotate(13)">DAY</text>
+  </g>
+  <text x="555" y="158" fill="#d7a6f0" font-family="Arial, sans-serif" font-size="19" font-weight="700"
+        letter-spacing="8" text-anchor="middle">PHOTO BOOTH</text>
+  <g fill="#eaabf1">
+    <use href="#spark" transform="translate(76 124) scale(.74)"/>
+    <use href="#spark" transform="translate(248 56) scale(.55)"/>
+    <use href="#spark" transform="translate(810 160) scale(.63)"/>
+  </g>
+
+  <use href="#slot" y="222"/>
+  <use href="#slot" y="579"/>
+  <use href="#slot" y="936"/>
+  <g fill="#d7a6f0" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text transform="translate(62 349) rotate(-90)">01</text>
+    <text transform="translate(62 706) rotate(-90)">02</text>
+    <text transform="translate(62 1063) rotate(-90)">03</text>
+  </g>
+
+  <path d="M0 1440C124 1394 259 1397 389 1434S724 1514 900 1414v146H0Z" fill="#5e1a9e"/>
+  <path d="M0 1475c175-58 255-20 420 22s343 16 480-49v112H0Z" fill="#8119c9"/>
+  <path d="M0 1524c143-48 220-21 355 9s345 14 545-67v94H0Z" fill="#a026a5" opacity=".67"/>
+  <path d="M0 1551c153-22 322-8 425 9H0Z" fill="#491765"/>
+  <rect x="315" y="1304" width="270" height="48" rx="19" fill="#81336f" stroke="#d166b5" stroke-width="2"/>
+  <text x="450" y="1337" text-anchor="middle" fill="#fff5ff" font-family="Arial, sans-serif" font-size="28" font-weight="800">Tenant A-15-L</text>
+  <rect x="194" y="1363" width="512" height="70" rx="35" fill="#38234b" stroke="#a566b7" stroke-width="2.5"/>
+  <use href="#yam" transform="translate(113 1415) rotate(-11) scale(.98)"/>
+  <use href="#yam" transform="translate(789 1450) rotate(10) scale(-.77 .77)"/>
+  <g fill="#ebadf3">
+    <use href="#spark" transform="translate(172 1326) scale(.57)"/>
+    <use href="#spark" transform="translate(726 1358) scale(.71)"/>
+    <use href="#spark" transform="translate(94 1315) scale(.36)"/>
+  </g>
+  <g fill="#fff7ff">
+    <rect x="240" y="1464" width="180" height="39" rx="19.5"/>
+    <rect x="430" y="1464" width="230" height="39" rx="19.5"/>
+  </g>
+  <g stroke="#9451b5" stroke-width="2" fill="none" stroke-linecap="round">
+    <rect x="256" y="1474" width="19" height="19" rx="5"/>
+    <circle cx="265.5" cy="1483.5" r="4.2"/>
+    <path d="M272 1477h.1"/>
+    <circle cx="455" cy="1483.5" r="9.2"/>
+    <ellipse cx="455" cy="1483.5" rx="4.1" ry="9.2"/>
+    <path d="M446 1483.5h18"/>
+  </g>
+  <g fill="#542762" font-family="Arial, sans-serif" font-size="18" font-weight="700">
+    <text x="285" y="1490">@ubeloom_</text>
+    <text x="474" y="1490">www.ubeloom.my.id</text>
+  </g>
+</svg>

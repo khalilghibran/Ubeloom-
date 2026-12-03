@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f4ec">
+  <title>Ubeloom Phone Camera</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/phone.js"></script>
+</head>
+<body class="phone-body">
+  <main class="panel phone-card">
+    <span class="logo-crop"><img src="/assets/ubeloom-logo.png" alt="Ubeloom" width="1141" height="1072"></span>
+    <p class="eyebrow">Ubeloom photo booth</p>
+    <h1>Your phone is the camera.</h1>
+    <p>Hold your phone sideways and take three photos, one at a time. Each one goes straight to the strip on your laptop.</p>
+    <div class="actions">
+      <button type="button" id="take" class="button primary" disabled>Take photo</button>
+      <button type="button" id="choose" class="button secondary" hidden disabled>Choose from Photo Library</button>
+    </div>
+    <input type="file" id="camera-input" accept="image/*" capture="environment" class="sr-only" tabindex="-1" aria-label="Phone camera file picker">
+    <input type="file" id="gallery-input" accept="image/*" class="sr-only" tabindex="-1" aria-label="Photo library file picker">
+    <p id="status" class="message" role="status">Checking the connection to the booth…</p>
+    <p class="hint">Keep both devices on the same trusted Wi-Fi. This page doesn’t upload to the cloud.</p>
+    <noscript><p>Turn on JavaScript to send photos.</p></noscript>
+  </main>
+</body>
+</html>

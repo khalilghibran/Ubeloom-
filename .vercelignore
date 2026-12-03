@@ -1,0 +1,8 @@
+dist/
+.env
+.env.*
+__pycache__/
+booth_server.py
+phone.html
+phone.js
+requirements.txt

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Take three photos and make your own Ubeloom photo strip.">
+  <meta name="theme-color" content="#f9f4ec">
+  <title>Ubeloom Photo Booth</title>
+  <link rel="icon" href="assets/ubeloom-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="booth.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M8 6l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="icon-drive" viewBox="0 0 24 24"><path d="M8 3h8l6 11-4 7H6l-4-7L8 3zm0 0 6 11m8 0H10M6 21l7-12"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 1c0 7-4 11-11 11 7 0 11 4 11 11 0-7 4-11 11-11C16 12 12 8 12 1Z"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-row">
+      <div class="wordmark">
+        <span class="logo-crop"><img src="assets/ubeloom-logo.png" alt="" width="1141" height="1072"></span>
+        <span><strong>Ubeloom</strong><small>Ube spring roll</small></span>
+      </div>
+      <a class="menu-link" href="https://www.ubeloom.my.id/menu" target="_blank" rel="noopener noreferrer">View the menu <span class="sr-only">(opens in a new tab)</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><svg class="spark" aria-hidden="true"><use href="#icon-spark"/></svg> The Ubeloom pop-up</p>
+        <h1 id="page-title">The <em>Ube</em> Photo Booth<span>.</span></h1>
+        <p>Strike three poses and take home a little taste of Ubeloom.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="hero-orbit" viewBox="0 0 230 168" fill="none"><ellipse cx="112" cy="82" rx="106" ry="48" transform="rotate(-25 112 82)" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 6"/></svg>
+        <svg class="spark star-one"><use href="#icon-spark"/></svg><svg class="spark star-two"><use href="#icon-spark"/></svg>
+        <span class="logo-crop hero-logo"><img src="assets/ubeloom-logo.png" alt="" width="1141" height="1072"></span>
+      </div>
+    </section>
+
+    <noscript><p class="message">Turn on JavaScript to use the photo booth.</p></noscript>
+    <div class="studio" id="studio" data-phase="idle">
+      <section class="panel camera-panel" aria-labelledby="camera-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Step 01</p><h2 id="camera-title">Strike a pose</h2></div>
+          <span class="camera-badge" id="camera-badge">Camera off</span>
+        </div>
+        <div class="stage">
+          <video id="camera-feed" autoplay muted playsinline hidden aria-label="Live camera preview"></video>
+          <div class="stage-empty" id="stage-empty">
+            <div class="camera-art" aria-hidden="true">
+              <svg viewBox="0 0 140 100" fill="none">
+                <path d="M25 28l-9-8m10-3-2-10m91 63 9 9m-3-17 13 2" stroke="#e0b5fc" stroke-width="3" stroke-linecap="round"/>
+                <g transform="rotate(-9 70 50)" stroke="#3b1749" stroke-width="3.5" stroke-linejoin="round">
+                  <path d="M27 37h17l8-14h31l8 14h19a8 8 0 0 1 8 8v31a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V45a8 8 0 0 1 5-8Z" fill="#f5b944"/>
+                  <path d="M23 56h94v16H23z" fill="#ffda7c" stroke="none"/>
+                  <circle cx="70" cy="58" r="20" fill="#f4e3fa"/><circle cx="70" cy="58" r="13" fill="#a258ba"/>
+                  <path d="M69 51a8 8 0 0 0-6 6" stroke="#fff1fc" stroke-linecap="round"/><rect x="95" y="44" width="14" height="8" rx="3" fill="#fff6dd"/>
+                </g>
+              </svg>
+            </div>
+            <p id="stage-title">Ready when you are</p>
+            <p id="stage-note">Use your camera, pair a phone, or add three photos.</p>
+          </div>
+          <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="countdown" id="countdown" hidden aria-hidden="true"></div>
+        </div>
+        <div class="camera-controls">
+          <label class="camera-picker" for="camera-source">Camera source
+            <select id="camera-source" aria-describedby="camera-help">
+              <option value="">System default</option>
+              <option value="front">Front / selfie camera</option>
+              <option value="rear">Rear camera</option>
+            </select>
+          </label>
+          <div class="shot-counter" aria-label="Photos taken"><span id="shot-count">0 of 3</span><span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        </div>
+        <p class="hint" id="camera-help">On iPad, choose the front or rear camera. Using HDMI? Select your capture card after granting access.</p>
+        <div class="actions camera-actions">
+          <button type="button" id="camera-button" class="button primary"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Enable camera</span></button>
+          <button type="button" id="phone-button" class="button secondary" hidden>Use phone via QR</button>
+          <button type="button" id="import-button" class="button secondary"><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg>Import 3 photos</button>
+          <button type="button" id="cancel-button" class="text-button" hidden>Turn camera off</button>
+          <input type="file" id="photo-files" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        </div>
+        <p class="message" id="camera-message" role="status"></p>
+        <section id="phone-pairing" class="phone-pairing" aria-labelledby="phone-pairing-title" hidden>
+          <img id="phone-qr" width="184" height="184" alt="QR code for the phone camera link">
+          <div>
+            <h3 id="phone-pairing-title">Scan to use your phone</h3>
+            <p>Connect both devices to the same trusted Wi-Fi. Scan with your phone’s camera, then take three photos on the page that opens.</p>
+            <p>Or type this address into your phone: <a id="phone-url" target="_blank" rel="noopener noreferrer"></a></p>
+            <p class="hint">The link expires after 10 minutes. Photos are sent to this laptop over local Wi-Fi, not to Google Drive.</p>
+          </div>
+        </section>
+        <details class="setup">
+          <summary>Connecting a Fujifilm?</summary>
+          <p>For the X-A5, connect a Micro HDMI (Type D) cable to a USB HDMI capture card, then plug the card into your computer. Choose it under Camera source. Try setting <strong>HDMI Output Info Display</strong> to <strong>Off</strong> if camera icons appear in the preview.</p>
+          <p>The booth takes pictures from the live feed; it doesn’t fire the Fujifilm shutter. To use full-resolution stills, take three on the camera and import the JPEGs from its SD card.</p>
+        </details>
+      </section>
+
+      <section class="panel strip-panel" aria-labelledby="strip-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Step 02</p><h2 id="strip-title">Your photo strip</h2></div>
+          <label class="template-picker" for="strip-template">Frame style
+            <select id="strip-template" disabled>
+              <option value="classic">Classic Ube</option>
+              <option value="market-day" disabled>Market Day</option>
+            </select>
+          </label>
+        </div>
+        <div class="strip-workspace">
+          <div class="strip-mat">
+            <canvas id="strip" width="900" height="1560" role="img" aria-label="Classic Ube photo strip, 0 of 3 photos">Preview of your Ubeloom photo strip.</canvas>
+          </div>
+          <div class="strip-options">
+            <label for="guest-name" class="guest-label">Name <span>Optional</span></label>
+            <input type="text" id="guest-name" maxlength="36" placeholder="e.g. Naya &amp; friends" autocomplete="off">
+            <p class="hint">The name appears on your strip and in the filename.</p>
+            <div class="actions strip-actions">
+              <button type="button" id="download-button" class="button primary" disabled><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Download PNG</button>
+              <button type="button" id="drive-button" class="button secondary" disabled><svg class="icon" aria-hidden="true"><use href="#icon-drive"/></svg><span>Upload to Drive</span></button>
+              <a class="button secondary" href="https://drive.google.com/drive/folders/1fgU5bJKdpcf_bydwLtpW47M60E_Imp6B" target="_blank" rel="noopener noreferrer">Open project folder <span class="sr-only">(opens in a new tab)</span></a>
+            </div>
+            <p class="message" id="download-message" role="status"></p>
+            <p class="message" id="drive-message" role="status"></p>
+            <button type="button" id="reset-button" class="text-button" hidden>Start a new strip</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer"><span>Made for the Ubeloom university project.</span><span><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> No photos are uploaded to the cloud automatically.</span></footer>
+  </main>
+</body>
+</html>
